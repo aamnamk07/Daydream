@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 const paths = {
   disk: 'M3 2h14l4 4v15H3z M7 2v7h10V2 M7 21V13h10v8 M14 4v3',
@@ -12,7 +12,7 @@ const paths = {
   close: 'm6 6 12 12M18 6 6 18',
   minus: 'M5 16h14',
   spark: 'M12 2v5l5 5h5m-10 10v-5l5-5m-5 5-5-5H2m5 0 5-5',
-  home: 'M2 11 12 3l10 8M5 10v11h5v-6h4v6h5V10',
+  back: 'M20 12H5m6-6-6 6 6 6',
   next: 'M4 12h15m-6-6 6 6-6 6',
 } as const
 
@@ -75,29 +75,53 @@ function DesktopArt({ folder = false }: { folder?: boolean }) {
   )
 }
 
-function CloudArt() {
-  return <svg aria-hidden="true" className="h-[94px] w-[120px] shrink-0 max-sm:h-[67px] max-sm:w-[74px]" viewBox="0 0 126 96" shapeRendering="crispEdges">
-    <path d="M10 49h8v-5h9v-7h10V24h9v-8h9v-5h23v5h10v8h8v11h10v7h9v15h-6v8H99v7H81v7H58v-5H41v-5H28v-6H17v-6h-7z" fill="#dda8ed" opacity=".56" />
-    <path d="M11 27h6v-6h3v6h6v3h-6v6h-3v-6h-6zm85-13h5V9h3v5h5v3h-5v5h-3v-5h-5zm11 57h5v-5h3v5h5v3h-5v5h-3v-5h-5zM29 75h4v-4h2v4h4v2h-4v4h-2v-4h-4z" fill="#fff3fb" />
-    <path d="M8 60h4v4H8zm112-20h4v4h-4zM31 13h3v3h-3zM86 83h4v4h-4z" fill="#975fb7" />
+const characters = [
+  { id: 'cloud', name: 'Cloud' },
+  { id: 'star', name: 'Star' },
+  { id: 'cat', name: 'Cat' },
+  { id: 'frog', name: 'Frog' },
+] as const
+type Character = typeof characters[number]['id']
+
+function CharacterArt({ character, preview = false }: { character: Character; preview?: boolean }) {
+  return <svg aria-hidden="true" className={preview ? 'h-7 w-8' : 'h-auto w-[68px] shrink-0 min-[460px]:w-[98px] sm:w-[136px]'} viewBox={preview ? '25 9 84 69' : '0 0 126 96'} shapeRendering="crispEdges">
+    {!preview && <>
+      <path d="M10 49h8v-5h9v-7h10V24h9v-8h9v-5h23v5h10v8h8v11h10v7h9v15h-6v8H99v7H81v7H58v-5H41v-5H28v-6H17v-6h-7z" fill="#e1c5fa" />
+      <path d="M11 27h6v-6h3v6h6v3h-6v6h-3v-6h-6zm85-13h5V9h3v5h5v3h-5v5h-3v-5h-5zm11 57h5v-5h3v5h5v3h-5v5h-3v-5h-5zM29 75h4v-4h2v4h4v2h-4v4h-2v-4h-4z" fill="#fff3fb" />
+      <path d="M8 60h4v4H8zm112-20h4v4h-4zM31 13h3v3h-3zM86 83h4v4h-4z" fill="#975fb7" />
+    </>}
+    {character === 'cloud' && <>
       <path d="M39 28h7v-7h9v-5h25v6h10v9h10v8h6v19h-6v8H89v6H48v-5H35v-7h-7V43h5v-9h6z" fill="#693b87" />
       <path d="M43 31h8v-7h8v-3h18v5h9v9h10v8h6v13h-6v6H86v6H49v-5H38v-7h-6V45h6v-9h5z" fill="#fff0fa" />
       <path d="M33 52h11v6h11v5h28v-5h12v-7h7v5h-6v6H86v6H49v-5H38v-7h-5z" fill="#ecbadf" />
-      <path d="M53 43h4v7h-4zm25 0h4v7h-4zM62 51h4v3h5v-3h4v5h-4v2h-5v-2h-4z" fill="#693b87" />
-      <path d="M44 51h8v4h-8zm39 0h8v4h-8z" fill="#f19fc7" />
+    </>}
+    {character === 'star' && <>
+      <path d="M61 11h12v7h5v8h5v8h20v14h-7v7h-8v21H76v-6h-9v-5h-5v5h-9v6H41V55h-8v-7h-7V34h24v-8h5v-8h6Z" fill="#79467a" />
+      <path d="M64 15h6v7h5v8h5v8h19v8h-7v7h-8v19h-6v-6h-9v-5h-9v5h-9v6h-6V53h-8v-7h-7v-8h23v-8h5v-8h6Z" fill="#ffe18c" />
+      <path d="M64 15h6v7h-6zM56 30h5v8h-5zM34 38h16v4H34z" fill="#fff5bd" />
+      <path d="M46 63h6v4h-6zm30 2h5v5h-5zm9-16h5v4h-5z" fill="#efa77e" />
+    </>}
+    {character === 'cat' && <>
+      <path d="M34 17h11v5h7v7h28v-7h7v-5h11v8h5v36h-6v7H86v6H47v-6H36v-7h-6V25h4z" fill="#634478" />
+      <path d="M38 21h5v5h7v7h32v-7h7v-5h5v8h5v30h-6v5H84v6H49v-6H38v-5h-4V29h4z" fill="#ffd0a4" />
+      <path d="M39 27h4v5h6v8H39zm49 0h5v13H82v-8h6z" fill="#f49db8" />
+      <path d="M56 34h5v8h-5zm9 0h5v6h-5zm9 0h5v8h-5zM40 59h9v5h-9zm42 5h9v-5h-9z" fill="#eea46e" />
+      <path d="M34 48h12v3H34zm0 7h12v3H34zm55-7h10v3H89zm0 7h10v3H89z" fill="#ad6788" />
+    </>}
+    {character === 'frog' && <>
+      <path d="M40 21h17v5h6v7h9v-7h6v-5h17v5h6v11h5v6h5v16h-6v8H94v6H41v-6H30v-8h-6V43h5v-6h5V26h6z" fill="#3f625f" />
+      <path d="M42 25h13v5h5v7h15v-7h5v-5h13v5h4v9h5v6h5v12h-6v8H92v4H43v-4h-9v-8h-6V45h5v-6h5v-9h4z" fill="#b3e9a9" />
+      <path d="M31 55h13v5h49v-5h11v4h-5v5h-9v4H45v-4h-9v-5h-5z" fill="#85ca9f" />
+    </>}
+    <path d={character === 'frog' ? 'M47 36h4v7h-4zm35 0h4v7h-4zM60 48h4v4h7v-4h4v6h-4v2h-7v-2h-4z' : 'M53 43h4v7h-4zm25 0h4v7h-4zM62 51h4v3h5v-3h4v5h-4v2h-5v-2h-4z'} fill="#523368" />
+    <path d={character === 'frog' ? 'M39 47h9v4h-9zm49 0h9v4h-9z' : 'M44 51h8v4h-8zm39 0h8v4h-8z'} fill="#e991b8" />
   </svg>
 }
 
 type Mode = 'home' | 'dump' | 'todo'
 type Entry = { id: string; text: string }
-type DeskData = { tasks: Entry[]; notes: Entry[]; draft: string; widget: { color: number; quote: number } }
+type DeskData = { tasks: Entry[]; notes: Entry[]; draft: string; widget: { color: number; character: Character } }
 
-const quotes = [
-  'You don’t need to slay the whole dragon. Just open the document.',
-  'Do it badly. You can make it weirdly good later.',
-  'Your brain has 37 tabs open. Let’s close one.',
-  'A tiny task is still a task. The productivity police aren’t coming.',
-]
 const widgetColors = [
   { name: 'Sky blue', fill: 'bg-[#c9e4ff]' },
   { name: 'Bubblegum pink', fill: 'bg-[#f9cee7]' },
@@ -108,14 +132,24 @@ const storageKey = 'daydream-desktop-v1'
 const initial: DeskData = {
   draft: '',
   notes: [],
-  widget: { color: 0, quote: 0 },
+  widget: { color: 0, character: 'cloud' },
   tasks: ['Clear off my desk', 'Pick one thing to start', 'Take a stretch break'].map((text, i) => ({ id: `sample-${i}`, text })),
 }
 
 function load(): DeskData {
   try {
     const stored = localStorage.getItem(storageKey)
-    return stored ? { ...initial, ...JSON.parse(stored) } : initial
+    if (!stored) return initial
+    const saved = JSON.parse(stored) as Partial<DeskData>
+    const color = saved.widget?.color ?? initial.widget.color
+    return {
+      ...initial,
+      ...saved,
+      widget: {
+        color: widgetColors[color] ? color : initial.widget.color,
+        character: characters.find(item => item.id === saved.widget?.character)?.id ?? initial.widget.character,
+      },
+    }
   } catch {
     return initial
   }
@@ -123,30 +157,35 @@ function load(): DeskData {
 
 const bevel = 'border border-[#795395] shadow-[inset_1px_1px_0_#fff1ff,inset_-1px_-1px_0_#b584c2,2px_2px_0_#633c82] active:translate-x-px active:translate-y-px active:shadow-[inset_1px_1px_0_#9c73af]'
 const action = `${bevel} inline-flex min-h-11 items-center justify-center gap-2 px-3 text-sm font-bold sm:px-4`
-const tabs = [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'dump', label: 'Mind Dump', icon: 'cloud' }, { id: 'todo', label: 'To Do', icon: 'list' }] as const
+const tools = [{ id: 'dump', label: 'Mind Dump', icon: 'cloud' }, { id: 'todo', label: 'To Do', icon: 'list' }] as const
 
-function HomeWidget({ widget, update, choose }: { widget: DeskData['widget']; update: (widget: DeskData['widget']) => void; choose: (mode: Mode) => void }) {
+function HomeWidget({ widget, update, choose }: { widget: DeskData['widget']; update: (widget: DeskData['widget']) => void; choose: (mode: Exclude<Mode, 'home'>) => void }) {
   return <div className="flex h-full flex-col gap-3">
     <div className={`flex min-h-0 flex-1 flex-col border border-[#617eab] ${widgetColors[widget.color].fill} shadow-[inset_1px_1px_0_white,2px_2px_0_#b2c3e5]`}>
       <div className="flex min-h-8 items-center gap-2 border-b border-[#617eab] bg-[#f3f7ff] px-2.5 text-sm font-bold"><Icon name="spark" size={16} /> motivation.exe</div>
-      <div className="flex min-h-0 flex-1 items-center gap-2 overflow-auto px-3 sm:px-4">
+      <div className="flex min-h-0 flex-1 items-center gap-1.5 px-2.5 sm:gap-3 sm:px-4">
         <div className="min-w-0">
-          <h2 className="font-display text-2xl leading-none">Welcome to Daydream</h2>
-          <blockquote aria-live="polite" className="mt-2 font-display text-[clamp(1.35rem,4.1vw,2rem)] leading-none">“{quotes[widget.quote]}”</blockquote>
+          <h2 id="view-heading" tabIndex={-1} className="font-display text-2xl leading-none">Welcome to Daydream</h2>
+          <blockquote className="mt-2 font-display text-[clamp(1.3rem,4.1vw,2rem)] leading-none">“You don’t need to slay the whole dragon. Just open the document.”</blockquote>
         </div>
-        <div className="ml-auto hidden shrink-0 min-[460px]:block"><CloudArt /></div>
+        <div className="ml-auto shrink-0"><CharacterArt character={widget.character} /></div>
       </div>
-      <div className="flex shrink-0 items-center justify-between gap-1 px-1 sm:px-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 border-t border-[#9bb1d2] bg-[#f3f7ff] px-1 sm:px-3">
         <div role="group" aria-label="Widget color" className="flex">
           {widgetColors.map((color, index) => <button key={color.name} type="button" aria-label={color.name} title={color.name} aria-pressed={widget.color === index} onClick={() => update({ ...widget, color: index })} className="grid size-11 place-items-center">
             <span className={`${color.fill} grid size-6 place-items-center border border-[#4f6894] shadow-[1px_1px_0_#4f6894]`}>{widget.color === index && <Icon name="check" size={14} />}</span>
           </button>)}
         </div>
-        <button type="button" onClick={() => update({ ...widget, quote: (widget.quote + 1) % quotes.length })} className="flex min-h-11 items-center gap-1.5 px-1 text-sm font-bold underline underline-offset-4 hover:bg-[#f3f7ff]"><span>Next quote</span><Icon name="next" size={16} /></button>
+        <div role="group" aria-label="Pixel buddy" className="flex items-center">
+          <span aria-hidden="true" className="mr-1 text-sm font-bold">Buddy:</span>
+          {characters.map(item => <button key={item.id} type="button" title={item.name} aria-label={item.name} aria-pressed={widget.character === item.id} onClick={() => update({ ...widget, character: item.id })} className="grid size-11 place-items-center">
+            <span className={`grid h-8 w-9 place-items-center border ${widget.character === item.id ? 'border-[#4f6894] bg-[#d8e6ff] shadow-[inset_1px_1px_0_#a1b9e5]' : 'border-transparent hover:border-[#8199c4] hover:bg-[#e6eeff]'}`}><CharacterArt character={item.id} preview /></span>
+          </button>)}
+        </div>
       </div>
     </div>
     <div className="grid shrink-0 grid-cols-2 gap-2.5">
-      {tabs.slice(1).map(tab => <button key={tab.id} type="button" onClick={() => choose(tab.id)} className={`${action} justify-between px-2.5 ${tab.id === 'dump' ? 'bg-[#f6cde4] hover:bg-[#ffe1ef]' : 'bg-[#c4ddff] hover:bg-[#deedff]'}`}><Icon name={tab.icon} size={19} /><span>{tab.label}</span><span className="hidden sm:block"><Icon name="next" size={16} /></span></button>)}
+      {tools.map(tool => <button id={`open-${tool.id}`} key={tool.id} type="button" onClick={() => choose(tool.id)} className={`${action} justify-between px-2.5 ${tool.id === 'dump' ? 'bg-[#f6cde4] hover:bg-[#ffe1ef]' : 'bg-[#c4ddff] hover:bg-[#deedff]'}`}><Icon name={tool.icon} size={19} /><span>{tool.label}</span><span className="hidden sm:block"><Icon name="next" size={16} /></span></button>)}
     </div>
   </div>
 }
@@ -185,7 +224,6 @@ export default function App() {
   const [message, setMessage] = useState('')
   const [storageError, setStorageError] = useState(false)
   const launcher = useRef<HTMLButtonElement>(null)
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const dialog = useRef<HTMLDialogElement>(null)
   const archiveBack = useRef<HTMLButtonElement>(null)
   const archiveClose = useRef<HTMLButtonElement>(null)
@@ -199,16 +237,16 @@ export default function App() {
     catch { setStorageError(true) }
   }, [data])
 
-  function switchMode(next: Mode) {
+  function switchMode(next: Mode, focusId = 'view-heading') {
     setMode(next)
     setMessage('')
+    requestAnimationFrame(() => document.getElementById(focusId)?.focus())
   }
 
   function openWindow() {
     const next = windowState === 'minimized' ? mode : 'home'
     switchMode(next)
     setWindowState('open')
-    requestAnimationFrame(() => tabRefs.current[tabs.findIndex(tab => tab.id === next)]?.focus())
   }
 
   function hideWindow(next: 'closed' | 'minimized') {
@@ -256,14 +294,6 @@ export default function App() {
     requestAnimationFrame(() => document.getElementById(next ? `task-${next.id}` : 'new-task')?.focus())
   }
 
-  function tabKeys(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
-    event.preventDefault()
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length
-    switchMode(tabs[next].id)
-    tabRefs.current[next]?.focus()
-  }
-
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-[#c9dcff] text-[#27375d]">
       <Wallpaper />
@@ -282,14 +312,12 @@ export default function App() {
             </div>
           </header>
           <div className="border-x border-[#8598c3] bg-[#dae5ff] px-2.5 pt-4 pb-3 sm:px-5 sm:pt-5 sm:pb-4">
-            <div role="tablist" aria-label="Tools" className="relative z-10 flex gap-1.5 pl-0.5">
-              {tabs.map((tab, i) => <button key={tab.id} ref={el => { tabRefs.current[i] = el }} id={`tab-${tab.id}`} aria-controls="workspace-panel" role="tab" tabIndex={mode === tab.id ? 0 : -1} aria-selected={mode === tab.id} onClick={() => switchMode(tab.id)} onKeyDown={event => tabKeys(event, i)} className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap border border-[#6178a7] px-2 text-sm font-bold sm:gap-2 sm:px-5 ${mode === tab.id ? 'translate-y-px border-b-[#f5f8ff] bg-[#f5f8ff] shadow-[inset_2px_2px_0_white]' : 'bg-[#c4d6fc] shadow-[inset_1px_1px_0_#f0f4ff] hover:bg-[#d5e4ff]'}`}><span className="hidden min-[365px]:block"><Icon name={tab.icon} size={18} /></span>{tab.label}</button>)}
-            </div>
-            <div role="tabpanel" id="workspace-panel" aria-labelledby={`tab-${mode}`} className="flex h-[320px] flex-col border border-[#6178a7] bg-[#f5f8ff] p-3 shadow-[inset_1px_1px_0_white,2px_2px_0_#a9bde4] sm:p-4">
-              {mode === 'home' ? <HomeWidget widget={data.widget} update={widget => setData(prev => ({ ...prev, widget }))} choose={next => {
-                switchMode(next)
-                tabRefs.current[tabs.findIndex(tab => tab.id === next)]?.focus()
-              }} /> : mode === 'dump' ? <>
+            <section aria-labelledby="view-heading" className="flex h-[364px] flex-col border border-[#6178a7] bg-[#f5f8ff] p-3 shadow-[inset_1px_1px_0_white,2px_2px_0_#a9bde4] sm:p-4">
+              {mode !== 'home' && <div className="mb-2.5 flex min-h-11 shrink-0 items-center justify-between gap-2 border-b border-[#c4d4f2]">
+                <button type="button" onClick={() => switchMode('home', `open-${mode}`)} className="flex min-h-11 items-center gap-1.5 px-2 text-sm font-bold hover:bg-[#e1ebff]"><Icon name="back" size={17} /> Home</button>
+                <h2 id="view-heading" tabIndex={-1} className="px-2 font-display text-2xl leading-none">{mode === 'dump' ? 'Mind Dump' : 'To Do'}</h2>
+              </div>}
+              {mode === 'home' ? <HomeWidget widget={data.widget} update={widget => setData(prev => ({ ...prev, widget }))} choose={switchMode} /> : mode === 'dump' ? <>
                 <div className="min-h-0 flex-1 border border-[#8296bd] bg-[#fcfdff] p-[2px] shadow-[inset_1px_1px_0_#cfdbf0]">
                   <label htmlFor="thoughts" className="sr-only">Your thoughts</label>
                   <textarea id="thoughts" value={data.draft} onChange={event => { setData(prev => ({ ...prev, draft: event.target.value })); setMessage('') }} placeholder="Type whatever’s on your mind..." spellCheck={false} className="block h-full w-full resize-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221%22%20height=%2228%22%3E%3Cpath%20d=%22M0%2027.5h1%22%20stroke=%22%23dfe7f7%22/%3E%3C/svg%3E')] bg-position-[0_11px] px-3 py-[11px] text-sm leading-7 placeholder:text-[#56648a] sm:px-3.5" />
@@ -315,7 +343,7 @@ export default function App() {
                   <button className={`${action} bg-[#c4ddff] hover:bg-[#deedff]`} type="submit"><Icon name="plus" size={16} /> Add Task</button>
                 </form>
               </>}
-            </div>
+            </section>
           </div>
           <footer className="flex h-12 items-center justify-between gap-2 border border-[#8598c3] bg-[#cadafa] px-2.5 text-sm sm:px-3">
             <span role="status" className="flex min-w-0 items-center gap-2 leading-tight"><span aria-hidden="true" className="size-2 shrink-0 border border-[#435b90] bg-[#789ce7]" />{storageError ? 'Session only' : message || 'Ready'}</span>
