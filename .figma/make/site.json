@@ -1,0 +1,10 @@
+{
+  "description": "A simple productivity companion for capturing thoughts and managing an endless to-do list, helping you clear your mind and focus without deadlines or reminders.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
