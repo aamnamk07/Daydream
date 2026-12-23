@@ -83,7 +83,7 @@ const initial: DeskData = {
   draft: '',
   notes: [],
   widget: { character: 'cloud' },
-  tasks: ['Clear off my desk', 'Pick one thing to start', 'Take a stretch break'].map((text, i) => ({ id: `sample-${i}`, text })),
+  tasks: [],
 }
 
 function load(): DeskData {
@@ -171,14 +171,14 @@ function PixelTrim() {
   </svg>
 }
 
-function AppDialog({ dialogRef, close, closeRef, character, children }: { dialogRef: React.RefObject<HTMLDialogElement | null>; close: () => void; closeRef: React.RefObject<HTMLButtonElement | null>; character: Character; children: ReactNode }) {
+function AppDialog({ dialogRef, close, closeRef, character, undo, children }: { undo: ReactNode; dialogRef: React.RefObject<HTMLDialogElement | null>; close: () => void; closeRef: React.RefObject<HTMLButtonElement | null>; character: Character; children: ReactNode }) {
   return <dialog ref={dialogRef} aria-labelledby="dialog-title" onClose={close} className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-[450px] overflow-auto border-2 border-[#593372] bg-[#f9e0f1] p-1 text-[#482859] shadow-[5px_5px_0_#482859] backdrop:bg-[#39224d]/45">
     <div className="flex items-center justify-between gap-2 bg-[#704591] px-3 text-white">
       <h2 id="dialog-title" className="font-display text-2xl">Saved Dumps</h2>
       <span className="ml-auto"><CharacterArt character={character} compact /></span>
       <button ref={closeRef} autoFocus type="button" onClick={() => dialogRef.current?.close()} aria-label="Close saved dumps" className="grid size-11 shrink-0 place-items-center hover:bg-[#53316d]"><Icon name="close" /></button>
     </div>
-    <div className="p-4">{children}</div>
+    <div className="p-4">{children}{undo}</div>
   </dialog>
 }
 
@@ -188,6 +188,7 @@ export default function App() {
   const [entry, setEntry] = useState('')
   const [message, setMessage] = useState('')
   const [storageError, setStorageError] = useState(false)
+  const [undo, setUndo] = useState<{ label: string; restore: (data: DeskData) => DeskData } | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const archiveBack = useRef<HTMLButtonElement>(null)
   const archiveClose = useRef<HTMLButtonElement>(null)
@@ -216,6 +217,23 @@ export default function App() {
     requestAnimationFrame(() => (id ? archiveBack : archiveClose).current?.focus())
   }
 
+  // Keeps only the most recent delete, until it is undone or replaced.
+  function runUndo() {
+    if (!undo) return
+    setData(undo.restore)
+    setUndo(null)
+    setMessage('Restored.')
+  }
+
+  const insertAt = (list: Entry[], index: number, item: Entry) => [...list.slice(0, index), item, ...list.slice(index)]
+
+  function trashNote(note: Entry) {
+    const index = data.notes.findIndex(item => item.id === note.id)
+    setData(prev => ({ ...prev, notes: prev.notes.filter(item => item.id !== note.id) }))
+    setUndo({ label: 'Dump deleted', restore: prev => ({ ...prev, notes: insertAt(prev.notes, index, note) }) })
+    selectNote(null)
+  }
+
   function saveDraft() {
     if (!data.draft.trim()) return setMessage('Write something before saving.')
     const note = { id: crypto.randomUUID(), text: data.draft.trim() }
@@ -225,7 +243,9 @@ export default function App() {
 
   function trashDraft() {
     if (!data.draft) return setMessage('There’s nothing to trash.')
+    const draft = data.draft
     setData(prev => ({ ...prev, draft: '' }))
+    setUndo({ label: 'Dump trashed', restore: prev => ({ ...prev, draft: prev.draft ? `${draft}\n${prev.draft}` : draft }) })
     setMessage('Dump trashed.')
   }
 
@@ -240,6 +260,8 @@ export default function App() {
 
   function completeTask(id: string) {
     const index = data.tasks.findIndex(task => task.id === id)
+    const task = data.tasks[index]
+    setUndo({ label: 'Task checked off', restore: prev => ({ ...prev, tasks: insertAt(prev.tasks, index, task) }) })
     const next = data.tasks[index + 1] ?? data.tasks[index - 1]
     setData(prev => ({ ...prev, tasks: prev.tasks.filter(task => task.id !== id) }))
     setMessage('Task checked off.')
@@ -292,16 +314,17 @@ export default function App() {
           </div>
           <footer className="flex h-10 items-center gap-2 border border-[#8598c3] bg-[#cadafa] px-2.5 text-sm sm:px-3">
             <span role="status" className="min-w-0 flex-1 leading-tight">{storageError ? 'Session only' : message}</span>
+            {undo && <button type="button" onClick={runUndo} title={undo.label} aria-label={`Undo: ${undo.label}`} className="shrink-0 px-2 font-bold underline">Undo</button>}
             <span className="shrink-0">{mode === 'dump' ? `${wordCount} ${wordCount === 1 ? 'word' : 'words'}` : mode === 'todo' ? `${data.tasks.length} left` : ''}</span>
             <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" className="shrink-0"><path d="m1 13 12-12M5 13l8-8m-4 8 4-4" fill="none" stroke="#6b83b6" /></svg>
           </footer>
         </section>
-      <AppDialog dialogRef={dialog} close={() => setSelected(null)} closeRef={archiveClose} character={data.widget.character}>
+      <AppDialog dialogRef={dialog} close={() => setSelected(null)} closeRef={archiveClose} character={data.widget.character} undo={undo?.label === 'Dump deleted' && <button type="button" onClick={runUndo} className={`${action} mt-3 bg-[#c4ddff]`}>Undo delete</button>}>
         {openedNote ? <>
           <p className="max-h-[42dvh] overflow-auto border border-[#a578b8] bg-[#fff7fc] p-3 text-sm leading-6 wrap-anywhere whitespace-pre-wrap">{openedNote.text}</p>
           <div className="mt-3 flex flex-wrap justify-between gap-2">
             <button ref={archiveBack} onClick={() => selectNote(null)} className={`${action} bg-[#e5c8f2]`}>Back to dumps</button>
-            <button onClick={() => { setData(prev => ({ ...prev, notes: prev.notes.filter(note => note.id !== openedNote.id) })); selectNote(null) }} className={`${action} bg-[#f6cde4]`}><Icon name="trash" size={17} /> Trash dump</button>
+            <button onClick={() => trashNote(openedNote)} className={`${action} bg-[#f6cde4]`}><Icon name="trash" size={17} /> Trash dump</button>
           </div>
         </> : data.notes.length ? <ul className="space-y-2">{data.notes.map(note => <li key={note.id}><button onClick={() => selectNote(note.id)} className="flex min-h-11 w-full items-center gap-2 border border-[#ac7dbc] bg-[#fff5fb] px-3 text-left text-sm hover:bg-[#edd1f1]"><Icon name="disk" size={17} /><span className="min-w-0 truncate">{note.text}</span></button></li>)}</ul> : <p className="border border-[#ac7dbc] bg-[#fff5fb] p-3 text-sm">No saved dumps yet. Use Save Dump to keep a thought for later.</p>}
       </AppDialog>

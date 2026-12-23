@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=VT323&display=swap');
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+@import '@fontsource/vt323/400.css';
 @import 'tailwindcss';
 
 @theme {
@@ -36,3 +38,15 @@
     }
   }
 }
+
+/* Desktop app: the app frame is the window itself. */
+.desktop main { display: block; height: 100dvh; padding: 0; }
+.desktop main > section { display: flex; flex-direction: column; height: 100%; max-width: none; border: 0; padding: 0; box-shadow: none; }
+.desktop main > section > header {
+  app-region: drag;
+  min-height: 48px;
+  border: 0;
+  padding-right: calc(100% - env(titlebar-area-width, calc(100% - 140px)) + 8px);
+}
+.desktop main > section > div { display: flex; flex: 1; min-height: 0; flex-direction: column; }
+.desktop main > section > div > section { flex: 1; height: auto; min-height: 0; }
