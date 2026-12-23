@@ -5,12 +5,10 @@ const paths = {
   folder: 'M2 6h8l2 2h10v12H2z M2 9h20',
   cloud: 'M6 17h12v-2h3v-5h-3V7h-3V4H9v3H6v3H3v5h3z M9 11v2m6-2v2',
   list: 'M5 3h14v18H5z M8 8l1 1 2-2m2 2h3m-8 5 1 1 2-2m2 2h3',
-  box: 'M4 9h16v12H4z M3 4h18v5H3z M10 13h4',
   trash: 'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7',
   check: 'm5 12 4 4L19 6',
   plus: 'M12 5v14M5 12h14',
   close: 'm6 6 12 12M18 6 6 18',
-  minus: 'M5 16h14',
   spark: 'M12 2v5l5 5h5m-10 10v-5l5-5m-5 5-5-5H2m5 0 5-5',
   back: 'M20 12H5m6-6-6 6 6 6',
   next: 'M4 12h15m-6-6 6 6-6 6',
@@ -20,57 +18,15 @@ function Icon({ name, size = 20 }: { name: keyof typeof paths; size?: number }) 
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" strokeLinejoin="miter" className="shrink-0"><path d={paths[name]} /></svg>
 }
 
-function Wallpaper() {
+function DiskArt() {
   return (
-    <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 1h1v1H1z" fill="#4d6cb0" opacity=".16" /></pattern>
-        <pattern id="checkers" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h10v10H0zM10 10h10v10H10z" fill="#fff0ff" opacity=".55" /></pattern>
-        <path id="star" d="M-2-22h4v12h4v4h4v4h12v4H10v4H6v4H2v12h-4V10h-4V6h-4V2h-12v-4h12v-4h4v-4h4z" />
-      </defs>
-      <path fill="#c9dcff" d="M0 0h1440v900H0z" />
-      <path d="M-60 652C240 812 435 594 691 530c328-83 583 4 813-264v146c-246 218-516 146-781 203C422 680 219 886-60 765Z" fill="#acd0ff" />
-      <path d="M-50 702C264 838 483 620 716 572c289-59 569 6 763-241M-50 712C260 852 486 637 725 587c288-61 569 0 754-237" fill="none" stroke="#ebf3ff" strokeWidth="2" />
-      <path d="M-30 555c340 132 512-177 843-63s503 136 667 18v65c-218 125-415 51-657-28C481 435 328 766-30 616Z" fill="#d6ccf9" />
-      <g fill="none" stroke="#eef3ff" strokeOpacity=".66">
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => <path key={i} d={`M0 ${628 + i * i * 4.4}H1440`} />)}
-        {Array.from({ length: 23 }, (_, i) => <path key={i} d={`M${720 + (i - 11) * 48} 601L${720 + (i - 11) * 159} 900`} />)}
-      </g>
-      <path fill="url(#dots)" d="M0 0h1440v900H0z" />
-      <g fill="#fff4ff" stroke="#6d83bd" strokeWidth="1.4">
-        <use href="#star" transform="translate(271 265) scale(1.04)" />
-        <use href="#star" transform="translate(1167 231) scale(1.4)" />
-        <use href="#star" transform="translate(1225 278) scale(.55)" />
-        <use href="#star" transform="translate(1136 296) scale(.33)" />
-        <use href="#star" transform="translate(218 640) scale(.78)" />
-        <use href="#star" transform="translate(313 674) scale(.39)" />
-        <use href="#star" transform="translate(1286 634) scale(.85)" />
-        <use href="#star" transform="translate(1244 673) scale(.42)" />
-        <use href="#star" transform="translate(350 119) scale(.32)" />
-        <use href="#star" transform="translate(1017 103) scale(.5)" />
-      </g>
-      <path d="M1105 729h100v40h-100zM175 153h60v20h-60z" fill="url(#checkers)" />
-    </svg>
-  )
-}
-
-function DesktopArt({ folder = false }: { folder?: boolean }) {
-  return (
-    <svg aria-hidden="true" width="46" height="44" viewBox="0 0 48 46" shapeRendering="crispEdges" className="mx-auto">
-      {folder ? <>
-        <path fill="#573774" d="M3 13h4V8h15v4h17v4h5v23H5V35H3Z" />
-        <path fill="#d49de3" d="M6 15h4v-4h10v4h18v4h3v17H8v-4H6Z" />
-        <path fill="#f7bad9" d="M8 19h33v16H8z" /><path fill="#fff0fa" d="M8 19h33v3H8zM8 22h3v10H8z" />
-        <path fill="#c680bc" d="M11 33h27v3H11z" />
-        <path fill="#fff6fa" d="M26 23h2v3h3v2h-3v3h-2v-3h-3v-2h3z" />
-      </> : <>
+    <svg aria-hidden="true" width="27" height="26" viewBox="0 0 48 46" shapeRendering="crispEdges" className="shrink-0">
         <path fill="#55376d" d="M8 3h28v4h4v4h4v29h-4v3H7v-4H4V7h4z" />
         <path fill="#aa8ae4" d="M8 6h27v4h4v4h2v25H8z" />
         <path fill="#e7d2fc" d="M8 6h4v31H8zM12 6h23v3H12z" />
         <path fill="#714c99" d="M15 6h18v14H15z" /><path fill="#f8cbe9" d="M18 6h12v11H18z" /><path fill="#a76bb1" d="M25 8h3v7h-3z" />
         <path fill="#fff0fa" d="M13 24h23v15H13z" /><path fill="#e8a3d4" d="M16 33h17v3H16zM16 28h17v2H16z" />
         <path fill="#fff8fc" d="M39 2h2v4h4v2h-4v4h-2V8h-4V6h4z" />
-      </>}
     </svg>
   )
 }
@@ -83,8 +39,8 @@ const characters = [
 ] as const
 type Character = typeof characters[number]['id']
 
-function CharacterArt({ character, preview = false }: { character: Character; preview?: boolean }) {
-  return <svg aria-hidden="true" className={preview ? 'h-7 w-8' : 'h-auto w-[68px] shrink-0 min-[460px]:w-[98px] sm:w-[136px]'} viewBox={preview ? '25 9 84 69' : '0 0 126 96'} shapeRendering="crispEdges">
+function CharacterArt({ character, preview = false, compact = false }: { character: Character; preview?: boolean; compact?: boolean }) {
+  return <svg aria-hidden="true" className={preview ? 'h-7 w-8' : compact ? 'h-10 w-[52px] shrink-0' : 'h-auto w-[68px] shrink-0 min-[420px]:w-[98px] sm:w-[124px]'} viewBox={preview ? '23 9 90 69' : '0 0 126 96'} shapeRendering="crispEdges">
     {!preview && <>
       <path d="M10 49h8v-5h9v-7h10V24h9v-8h9v-5h23v5h10v8h8v11h10v7h9v15h-6v8H99v7H81v7H58v-5H41v-5H28v-6H17v-6h-7z" fill="#e1c5fa" />
       <path d="M11 27h6v-6h3v6h6v3h-6v6h-3v-6h-6zm85-13h5V9h3v5h5v3h-5v5h-3v-5h-5zm11 57h5v-5h3v5h5v3h-5v5h-3v-5h-5zM29 75h4v-4h2v4h4v2h-4v4h-2v-4h-4z" fill="#fff3fb" />
@@ -120,19 +76,13 @@ function CharacterArt({ character, preview = false }: { character: Character; pr
 
 type Mode = 'home' | 'dump' | 'todo'
 type Entry = { id: string; text: string }
-type DeskData = { tasks: Entry[]; notes: Entry[]; draft: string; widget: { color: number; character: Character } }
-
-const widgetColors = [
-  { name: 'Sky blue', fill: 'bg-[#c9e4ff]' },
-  { name: 'Bubblegum pink', fill: 'bg-[#f9cee7]' },
-  { name: 'Soft lilac', fill: 'bg-[#e1d4ff]' },
-]
+type DeskData = { tasks: Entry[]; notes: Entry[]; draft: string; widget: { character: Character } }
 
 const storageKey = 'daydream-desktop-v1'
 const initial: DeskData = {
   draft: '',
   notes: [],
-  widget: { color: 0, character: 'cloud' },
+  widget: { character: 'cloud' },
   tasks: ['Clear off my desk', 'Pick one thing to start', 'Take a stretch break'].map((text, i) => ({ id: `sample-${i}`, text })),
 }
 
@@ -141,12 +91,10 @@ function load(): DeskData {
     const stored = localStorage.getItem(storageKey)
     if (!stored) return initial
     const saved = JSON.parse(stored) as Partial<DeskData>
-    const color = saved.widget?.color ?? initial.widget.color
     return {
       ...initial,
       ...saved,
       widget: {
-        color: widgetColors[color] ? color : initial.widget.color,
         character: characters.find(item => item.id === saved.widget?.character)?.id ?? initial.widget.character,
       },
     }
@@ -161,7 +109,7 @@ const tools = [{ id: 'dump', label: 'Mind Dump', icon: 'cloud' }, { id: 'todo', 
 
 function HomeWidget({ widget, update, choose }: { widget: DeskData['widget']; update: (widget: DeskData['widget']) => void; choose: (mode: Exclude<Mode, 'home'>) => void }) {
   return <div className="flex h-full flex-col gap-3">
-    <div className={`flex min-h-0 flex-1 flex-col border border-[#617eab] ${widgetColors[widget.color].fill} shadow-[inset_1px_1px_0_white,2px_2px_0_#b2c3e5]`}>
+    <div className="flex min-h-0 flex-1 flex-col border border-[#617eab] bg-[#c9e4ff] shadow-[inset_1px_1px_0_white,2px_2px_0_#b2c3e5]">
       <div className="flex min-h-8 items-center gap-2 border-b border-[#617eab] bg-[#f3f7ff] px-2.5 text-sm font-bold"><Icon name="spark" size={16} /> motivation.exe</div>
       <div className="flex min-h-0 flex-1 items-center gap-1.5 px-2.5 sm:gap-3 sm:px-4">
         <div className="min-w-0">
@@ -170,18 +118,11 @@ function HomeWidget({ widget, update, choose }: { widget: DeskData['widget']; up
         </div>
         <div className="ml-auto shrink-0"><CharacterArt character={widget.character} /></div>
       </div>
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-2 border-t border-[#9bb1d2] bg-[#f3f7ff] px-1 sm:px-3">
-        <div role="group" aria-label="Widget color" className="flex">
-          {widgetColors.map((color, index) => <button key={color.name} type="button" aria-label={color.name} title={color.name} aria-pressed={widget.color === index} onClick={() => update({ ...widget, color: index })} className="grid size-11 place-items-center">
-            <span className={`${color.fill} grid size-6 place-items-center border border-[#4f6894] shadow-[1px_1px_0_#4f6894]`}>{widget.color === index && <Icon name="check" size={14} />}</span>
-          </button>)}
-        </div>
-        <div role="group" aria-label="Pixel buddy" className="flex items-center">
-          <span aria-hidden="true" className="mr-1 text-sm font-bold">Buddy:</span>
-          {characters.map(item => <button key={item.id} type="button" title={item.name} aria-label={item.name} aria-pressed={widget.character === item.id} onClick={() => update({ ...widget, character: item.id })} className="grid size-11 place-items-center">
+      <div role="group" aria-label="Pixel buddy" className="flex shrink-0 items-center justify-center border-t border-[#9bb1d2] bg-[#f3f7ff] px-1 sm:px-3">
+          <span aria-hidden="true" className="mr-1 hidden text-sm font-bold min-[300px]:inline">Buddy:</span>
+          {characters.map(item => <button key={item.id} type="button" title={item.name} aria-label={item.name} aria-pressed={widget.character === item.id} onClick={() => update({ character: item.id })} className="grid size-11 place-items-center">
             <span className={`grid h-8 w-9 place-items-center border ${widget.character === item.id ? 'border-[#4f6894] bg-[#d8e6ff] shadow-[inset_1px_1px_0_#a1b9e5]' : 'border-transparent hover:border-[#8199c4] hover:bg-[#e6eeff]'}`}><CharacterArt character={item.id} preview /></span>
           </button>)}
-        </div>
       </div>
     </div>
     <div className="grid shrink-0 grid-cols-2 gap-2.5">
@@ -190,27 +131,20 @@ function HomeWidget({ widget, update, choose }: { widget: DeskData['widget']; up
   </div>
 }
 
-function Shortcut({ folder, label, onClick, buttonRef }: { folder?: boolean; label: string; onClick: () => void; buttonRef?: React.Ref<HTMLButtonElement> }) {
-  return <button ref={buttonRef} type="button" onClick={onClick} className="group flex w-[112px] flex-col items-center gap-1 p-1.5 text-[#45245d]">
-    <DesktopArt folder={folder} />
-    <span className="whitespace-nowrap px-1 text-sm font-bold group-hover:bg-[#653e8b] group-hover:text-white">{label}</span>
-  </button>
+function PixelTrim() {
+  return <svg aria-hidden="true" width="46" height="18" viewBox="0 0 46 18" className="shrink-0" shapeRendering="crispEdges">
+    <path d="M0 6h28v4H0zm4 4h28v4H4zm8-8h20v4H12z" fill="#92b0f1" />
+    <path d="M6 2h6v4H6zm14 8h12v4H20z" fill="#ddedff" />
+    <path d="M37 0h3v5h5v3h-5v5h-3V8h-5V5h5zM30 14h4v4h-4z" fill="#f7d0ef" />
+  </svg>
 }
 
-function Clock() {
-  const [time, setTime] = useState(() => new Date())
-  useEffect(() => {
-    const timer = window.setInterval(() => setTime(new Date()), 1000)
-    return () => window.clearInterval(timer)
-  }, [])
-  return <time className="whitespace-nowrap text-sm font-bold tabular-nums">{time.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</time>
-}
-
-function AppDialog({ dialogRef, close, closeRef, children }: { dialogRef: React.RefObject<HTMLDialogElement | null>; close: () => void; closeRef: React.RefObject<HTMLButtonElement | null>; children: ReactNode }) {
+function AppDialog({ dialogRef, close, closeRef, character, children }: { dialogRef: React.RefObject<HTMLDialogElement | null>; close: () => void; closeRef: React.RefObject<HTMLButtonElement | null>; character: Character; children: ReactNode }) {
   return <dialog ref={dialogRef} aria-labelledby="dialog-title" onClose={close} className="fixed inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-[450px] overflow-auto border-2 border-[#593372] bg-[#f9e0f1] p-1 text-[#482859] shadow-[5px_5px_0_#482859] backdrop:bg-[#39224d]/45">
     <div className="flex items-center justify-between gap-2 bg-[#704591] px-3 text-white">
       <h2 id="dialog-title" className="font-display text-2xl">Saved Dumps</h2>
-      <button ref={closeRef} autoFocus type="button" onClick={() => dialogRef.current?.close()} aria-label="Close saved dumps" className="grid size-11 place-items-center hover:bg-[#53316d]"><Icon name="close" /></button>
+      <span className="ml-auto"><CharacterArt character={character} compact /></span>
+      <button ref={closeRef} autoFocus type="button" onClick={() => dialogRef.current?.close()} aria-label="Close saved dumps" className="grid size-11 shrink-0 place-items-center hover:bg-[#53316d]"><Icon name="close" /></button>
     </div>
     <div className="p-4">{children}</div>
   </dialog>
@@ -219,16 +153,13 @@ function AppDialog({ dialogRef, close, closeRef, children }: { dialogRef: React.
 export default function App() {
   const [data, setData] = useState(load)
   const [mode, setMode] = useState<Mode>('home')
-  const [windowState, setWindowState] = useState<'open' | 'minimized' | 'closed'>('open')
   const [entry, setEntry] = useState('')
   const [message, setMessage] = useState('')
   const [storageError, setStorageError] = useState(false)
-  const launcher = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const archiveBack = useRef<HTMLButtonElement>(null)
   const archiveClose = useRef<HTMLButtonElement>(null)
   const [selected, setSelected] = useState<string | null>(null)
-  const panelOpen = windowState === 'open'
   const wordCount = data.draft.trim() ? data.draft.trim().split(/\s+/).length : 0
   const openedNote = data.notes.find(note => note.id === selected)
 
@@ -241,17 +172,6 @@ export default function App() {
     setMode(next)
     setMessage('')
     requestAnimationFrame(() => document.getElementById(focusId)?.focus())
-  }
-
-  function openWindow() {
-    const next = windowState === 'minimized' ? mode : 'home'
-    switchMode(next)
-    setWindowState('open')
-  }
-
-  function hideWindow(next: 'closed' | 'minimized') {
-    setWindowState(next)
-    launcher.current?.focus()
   }
 
   function openArchive() {
@@ -295,27 +215,20 @@ export default function App() {
   }
 
   return (
-    <div className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-[#c9dcff] text-[#27375d]">
-      <Wallpaper />
-      <div className="relative z-10 flex gap-1 self-start px-2 pt-3 min-[900px]:absolute min-[900px]:top-7 min-[900px]:left-5 min-[900px]:flex-col min-[900px]:gap-3 min-[900px]:p-0">
-        <Shortcut label="daydream.exe" onClick={() => openWindow()} buttonRef={launcher} />
-        <Shortcut folder label="Saved Dumps" onClick={openArchive} />
-      </div>
-      <main className="relative flex flex-1 items-center justify-center px-3 py-5 sm:px-6 sm:py-9">
-        {panelOpen && <section aria-labelledby="window-title" className="w-full max-w-[616px] border-2 border-[#394d82] bg-[#c7d6fa] p-[3px] shadow-[inset_1px_1px_0_#f5f8ff,5px_6px_0_#5c71a4]">
+    <main className="grid min-h-dvh place-items-center px-3 py-4 text-[#27375d]">
+        <section aria-labelledby="window-title" className="w-full max-w-[490px] border-2 border-[#394d82] bg-[#c7d6fa] p-[3px] shadow-[inset_1px_1px_0_#f5f8ff,4px_5px_0_#5c71a4]">
           <header className="flex min-h-12 items-center gap-2 border border-[#354b86] bg-[#435ba0] px-2.5 text-white shadow-[inset_0_1px_0_#9cb3e8]">
-            <Icon name="disk" size={18} />
+            <DiskArt />
             <h1 id="window-title" className="whitespace-nowrap font-display text-[26px] leading-none">daydream.exe</h1>
-            <span aria-hidden="true" className="mx-1 hidden h-[9px] flex-1 border-y border-[#90a6db] min-[410px]:block"><span className="mt-[3px] block border-t border-[#90a6db]" /></span>
-            <div className="ml-auto flex items-center gap-0.5">
-              {([{ icon: 'minus', label: 'Minimize', state: 'minimized' }, { icon: 'close', label: 'Close', state: 'closed' }] as const).map(item => <button key={item.state} aria-label={item.label} onClick={() => hideWindow(item.state)} className="group grid size-11 place-items-center text-[#4b285f] focus-visible:outline-white"><span className={`${bevel} grid size-[30px] place-items-center bg-[#f1c9e9] group-hover:bg-[#ffe6f5]`}><Icon name={item.icon} size={17} /></span></button>)}
-            </div>
+            <span aria-hidden="true" className="mx-1 h-[9px] flex-1 border-y border-[#90a6db]"><span className="mt-[3px] block border-t border-[#90a6db]" /></span>
+            <PixelTrim />
           </header>
           <div className="border-x border-[#8598c3] bg-[#dae5ff] px-2.5 pt-4 pb-3 sm:px-5 sm:pt-5 sm:pb-4">
             <section aria-labelledby="view-heading" className="flex h-[364px] flex-col border border-[#6178a7] bg-[#f5f8ff] p-3 shadow-[inset_1px_1px_0_white,2px_2px_0_#a9bde4] sm:p-4">
-              {mode !== 'home' && <div className="mb-2.5 flex min-h-11 shrink-0 items-center justify-between gap-2 border-b border-[#c4d4f2]">
+              {mode !== 'home' && <div className="mb-2.5 flex min-h-11 shrink-0 items-center gap-2 border-b border-[#c4d4f2]">
                 <button type="button" onClick={() => switchMode('home', `open-${mode}`)} className="flex min-h-11 items-center gap-1.5 px-2 text-sm font-bold hover:bg-[#e1ebff]"><Icon name="back" size={17} /> Home</button>
-                <h2 id="view-heading" tabIndex={-1} className="px-2 font-display text-2xl leading-none">{mode === 'dump' ? 'Mind Dump' : 'To Do'}</h2>
+                <h2 id="view-heading" tabIndex={-1} className="ml-auto font-display text-2xl leading-none">{mode === 'dump' ? 'Mind Dump' : 'To Do'}</h2>
+                <span className="shrink-0 border border-[#8aa3d0] bg-[#dceaff] shadow-[inset_1px_1px_0_#abc2e7]"><CharacterArt character={data.widget.character} compact /></span>
               </div>}
               {mode === 'home' ? <HomeWidget widget={data.widget} update={widget => setData(prev => ({ ...prev, widget }))} choose={switchMode} /> : mode === 'dump' ? <>
                 <div className="min-h-0 flex-1 border border-[#8296bd] bg-[#fcfdff] p-[2px] shadow-[inset_1px_1px_0_#cfdbf0]">
@@ -345,18 +258,13 @@ export default function App() {
               </>}
             </section>
           </div>
-          <footer className="flex h-12 items-center justify-between gap-2 border border-[#8598c3] bg-[#cadafa] px-2.5 text-sm sm:px-3">
-            <span role="status" className="flex min-w-0 items-center gap-2 leading-tight"><span aria-hidden="true" className="size-2 shrink-0 border border-[#435b90] bg-[#789ce7]" />{storageError ? 'Session only' : message || 'Ready'}</span>
+          <footer className="flex h-10 items-center gap-2 border border-[#8598c3] bg-[#cadafa] px-2.5 text-sm sm:px-3">
+            <span role="status" className="min-w-0 flex-1 leading-tight">{storageError ? 'Session only' : message}</span>
             <span className="shrink-0">{mode === 'dump' ? `${wordCount} ${wordCount === 1 ? 'word' : 'words'}` : mode === 'todo' ? `${data.tasks.length} left` : ''}</span>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" className="shrink-0"><path d="m1 13 12-12M5 13l8-8m-4 8 4-4" fill="none" stroke="#6b83b6" /></svg>
           </footer>
-        </section>}
-      </main>
-      <footer aria-label="Desktop taskbar" className="relative z-10 flex min-h-14 items-center gap-2 border-t-2 border-[#f0f5ff] bg-[#b8cbf1] px-2.5 py-1.5 shadow-[0_-1px_0_#6f86b6] sm:gap-3 sm:px-4">
-        <button onClick={() => openWindow()} className={`${bevel} flex min-h-11 items-center gap-1.5 bg-[#d4e5ff] px-2.5 text-sm font-bold hover:bg-[#e6f0ff] sm:px-3`}><Icon name="spark" size={18} /> <span>Open</span></button>
-        {windowState !== 'closed' && <button aria-pressed={panelOpen} onClick={() => panelOpen ? hideWindow('minimized') : openWindow()} className={`flex min-h-11 min-w-0 items-center gap-2 border border-[#7a92c4] px-2.5 text-sm font-bold sm:w-[180px] ${panelOpen ? 'bg-[#9fb7e8] shadow-[inset_2px_2px_0_#819bd0,inset_-1px_-1px_0_#e2eeff]' : 'bg-[#d2dffe] shadow-[inset_1px_1px_0_#f5f9ff]'}`}><Icon name="disk" size={17} /><span className="truncate">daydream.exe</span></button>}
-        <div className="ml-auto flex min-h-10 items-center gap-2 border border-[#8ba0cb] bg-[#cddcfb] px-2 shadow-[inset_1px_1px_0_#96abd5,inset_-1px_-1px_0_#eef4ff] sm:px-3"><span className="hidden sm:block"><Icon name="spark" size={15} /></span><Clock /></div>
-      </footer>
-      <AppDialog dialogRef={dialog} close={() => setSelected(null)} closeRef={archiveClose}>
+        </section>
+      <AppDialog dialogRef={dialog} close={() => setSelected(null)} closeRef={archiveClose} character={data.widget.character}>
         {openedNote ? <>
           <p className="max-h-[42dvh] overflow-auto border border-[#a578b8] bg-[#fff7fc] p-3 text-sm leading-6 wrap-anywhere whitespace-pre-wrap">{openedNote.text}</p>
           <div className="mt-3 flex flex-wrap justify-between gap-2">
@@ -365,6 +273,6 @@ export default function App() {
           </div>
         </> : data.notes.length ? <ul className="space-y-2">{data.notes.map(note => <li key={note.id}><button onClick={() => selectNote(note.id)} className="flex min-h-11 w-full items-center gap-2 border border-[#ac7dbc] bg-[#fff5fb] px-3 text-left text-sm hover:bg-[#edd1f1]"><Icon name="disk" size={17} /><span className="min-w-0 truncate">{note.text}</span></button></li>)}</ul> : <p className="border border-[#ac7dbc] bg-[#fff5fb] p-3 text-sm">No saved dumps yet. Use Save Dump to keep a thought for later.</p>}
       </AppDialog>
-    </div>
+    </main>
   )
 }
