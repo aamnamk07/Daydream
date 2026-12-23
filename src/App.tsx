@@ -106,15 +106,47 @@ function load(): DeskData {
 const bevel = 'border border-[#795395] shadow-[inset_1px_1px_0_#fff1ff,inset_-1px_-1px_0_#b584c2,2px_2px_0_#633c82] active:translate-x-px active:translate-y-px active:shadow-[inset_1px_1px_0_#9c73af]'
 const action = `${bevel} inline-flex min-h-11 items-center justify-center gap-2 px-3 text-sm font-bold sm:px-4`
 const tools = [{ id: 'dump', label: 'Mind Dump', icon: 'cloud' }, { id: 'todo', label: 'To Do', icon: 'list' }] as const
+const hourMs = 60 * 60 * 1000
+const quotes = [
+  'You don’t need to slay the whole dragon. Just open the document.',
+  'Do it badly. You can make it weirdly good later.',
+  'Your brain has 37 tabs open. Let’s close one.',
+  'Start small. Comically small is also fine.',
+  'One checked box is a tiny victory parade.',
+  'Make a rough draft. It’s allowed to look like dial-up.',
+  'Do the easy bit first. That’s not cheating.',
+]
+
+function getHourlyQuote(now: number) {
+  return quotes[Math.floor(now / hourMs) % quotes.length]
+}
 
 function HomeWidget({ widget, update, choose }: { widget: DeskData['widget']; update: (widget: DeskData['widget']) => void; choose: (mode: Exclude<Mode, 'home'>) => void }) {
+  const [quote, setQuote] = useState(() => getHourlyQuote(Date.now()))
+
+  useEffect(() => {
+    let timer: number
+    function syncQuote() {
+      window.clearTimeout(timer)
+      const now = Date.now()
+      setQuote(getHourlyQuote(now))
+      timer = window.setTimeout(syncQuote, hourMs - (now % hourMs))
+    }
+    syncQuote()
+    document.addEventListener('visibilitychange', syncQuote)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', syncQuote)
+    }
+  }, [])
+
   return <div className="flex h-full flex-col gap-3">
     <div className="flex min-h-0 flex-1 flex-col border border-[#617eab] bg-[#c9e4ff] shadow-[inset_1px_1px_0_white,2px_2px_0_#b2c3e5]">
       <div className="flex min-h-8 items-center gap-2 border-b border-[#617eab] bg-[#f3f7ff] px-2.5 text-sm font-bold"><Icon name="spark" size={16} /> motivation.exe</div>
       <div className="flex min-h-0 flex-1 items-center gap-1.5 px-2.5 sm:gap-3 sm:px-4">
         <div className="min-w-0">
           <h2 id="view-heading" tabIndex={-1} className="font-display text-2xl leading-none">Welcome to Daydream</h2>
-          <blockquote className="mt-2 font-display text-[clamp(1.3rem,4.1vw,2rem)] leading-none">“You don’t need to slay the whole dragon. Just open the document.”</blockquote>
+          <blockquote className="mt-2 font-display text-[clamp(1.3rem,4.1vw,2rem)] leading-none">“{quote}”</blockquote>
         </div>
         <div className="ml-auto shrink-0"><CharacterArt character={widget.character} /></div>
       </div>
